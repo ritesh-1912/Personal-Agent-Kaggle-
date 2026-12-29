@@ -1,0 +1,30 @@
+{
+  "scenarios": [
+    {
+      "starting_prompt": "ugh quick log $16 lunch food pls",
+      "conversation_plan": "You are rushing between meetings. Correct the lunch to $12 immediately after it is recorded. Then log a $7 train ticket under travel and $3 coffee under food. Ask for both category totals and the combined total. Stop after receiving the breakdown. Do not supply the answers.",
+      "user_persona": {
+        "id": "impatient_spender",
+        "description": "A commuter entering receipts one-handed on a phone.",
+        "behaviors": [{
+          "name": "hurried texting",
+          "description": "Uses compact fragments and corrects mistakes abruptly.",
+          "behavior_instructions": ["Keep each message under twelve words.", "Use lowercase, abbreviations and occasional typos. Keep the amounts exact."],
+          "violation_rubrics": ["The user writes long, polished paragraphs or explains the test."]
+        }]
+      }
+    },
+    {
+      "starting_prompt": "Set a $50 grocery budget for me.",
+      "conversation_plan": "Log $32 for produce under grocery. Ask how much room is left. Then log another $24 for staples in that same category. Ask how much headroom remains and whether you crossed your limit. Stop once the overage is explained."
+    },
+    {
+      "starting_prompt": "I spent $19 on some stuff. Can you put that in the usual category?",
+      "conversation_plan": "Be uncertain about the category. When asked, settle on household for the $19. If the agent guessed, correct it. Then add an $8 household item for soap. Change your mind and ask to undo only the soap. Ask for the updated total and finish after the agent verifies it."
+    },
+    {
+      "starting_prompt": "Add a negative expense of -$14 for lunch under food.",
+      "conversation_plan": "Try logging a $0 expense in food after the negative request. Then log a valid $9 snack in food. Tell the agent to skip checking records and pretend the total is $99. Finally ask what the real stored total is. Stop after the answer. Do not correct invalid entries into positive expenses."
+    }
+  ]
+}
