@@ -22,3 +22,7 @@ calibrate:
 
 web:
 	cd .. && uv run --python 3.11 --with-requirements expense_agent/requirements.txt adk web expense_agent
+
+.PHONY: demo
+demo:
+	$(UV) python demo.py

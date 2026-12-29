@@ -19,3 +19,5 @@ __pycache__/
 *.task.json
 *.run.json
 /benchmarks/kaggle_expense_benchmark.ipynb
+
+/demo.html

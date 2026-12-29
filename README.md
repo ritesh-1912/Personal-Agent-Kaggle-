@@ -4,6 +4,16 @@ A Python 3.11 Google ADK agent with five local tools and a reproducible evaluati
 Use it to record expenses, correct or remove the latest entry, set category budgets
 and check spending. The default model is `gemini-2.5-flash` (`GEMINI_MODEL` overrides it).
 
+## Offline demo
+
+Run `make demo` from the repository root and open the printed `demo.html`
+link. Step through seven turns, inspect the tool trace and see how a $35
+dinner changes after a correction. ADK executes all five tools. A scripted
+model supplies the calls and replies, so no API key is needed. The temporary
+ledger is discarded and the self-contained replay stays local.
+
+![Demo showing a $35 dinner crossing the $30 food budget](docs/demo.png)
+
 ## Quickstart
 
 Run from the repository root, checked out as `expense_agent`. Install `uv` and Make.
