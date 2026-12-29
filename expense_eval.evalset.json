@@ -1,0 +1,601 @@
+{
+  "eval_set_id": "expense_eval",
+  "name": "Expense agent",
+  "eval_cases": [
+    {
+      "eval_id": "single_add",
+      "session_input": {
+        "app_name": "expense_agent",
+        "user_id": "eval",
+        "state": {
+          "expense_eval": true
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "single_add_1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Log $12.50 for lunch under Food."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "add_expense",
+                "args": {
+                  "amount": 12.5,
+                  "category": "food",
+                  "note": "lunch"
+                }
+              },
+              {
+                "name": "get_spending_summary",
+                "args": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "single_budget",
+      "session_input": {
+        "app_name": "expense_agent",
+        "user_id": "eval",
+        "state": {
+          "expense_eval": true
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "single_budget_1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Set my transport budget to $80."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "set_budget",
+                "args": {
+                  "category": "transport",
+                  "limit": 80
+                }
+              },
+              {
+                "name": "get_spending_summary",
+                "args": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "single_category",
+      "session_input": {
+        "app_name": "expense_agent",
+        "user_id": "eval",
+        "state": {
+          "expense_eval": true
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "single_category_1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "How much have I spent on groceries?"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "get_spending_summary",
+                "args": {
+                  "category": "groceries"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "single_delete",
+      "session_input": {
+        "app_name": "expense_agent",
+        "user_id": "eval",
+        "state": {
+          "expense_eval": true
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "single_delete_1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Delete the last expense."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "delete_last_expense",
+                "args": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "multi_correct_amount",
+      "session_input": {
+        "app_name": "expense_agent",
+        "user_id": "eval",
+        "state": {
+          "expense_eval": true
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "multi_correct_amount_1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Log $18 for a taxi under Transport."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "add_expense",
+                "args": {
+                  "amount": 18,
+                  "category": "transport",
+                  "note": "taxi"
+                }
+              },
+              {
+                "name": "get_spending_summary",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "invocation_id": "multi_correct_amount_2",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Actually, it was $13."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "update_last_expense",
+                "args": {
+                  "amount": 13
+                }
+              },
+              {
+                "name": "get_spending_summary",
+                "args": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "multi_correct_category",
+      "session_input": {
+        "app_name": "expense_agent",
+        "user_id": "eval",
+        "state": {
+          "expense_eval": true
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "multi_correct_category_1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Record $24 for a book under Gifts."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "add_expense",
+                "args": {
+                  "amount": 24,
+                  "category": "gifts",
+                  "note": "book"
+                }
+              },
+              {
+                "name": "get_spending_summary",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "invocation_id": "multi_correct_category_2",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Move that to Education instead."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "update_last_expense",
+                "args": {
+                  "category": "education"
+                }
+              },
+              {
+                "name": "get_spending_summary",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "invocation_id": "multi_correct_category_3",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "How much is left in Gifts spending?"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "get_spending_summary",
+                "args": {
+                  "category": "gifts"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "multi_budget_check",
+      "session_input": {
+        "app_name": "expense_agent",
+        "user_id": "eval",
+        "state": {
+          "expense_eval": true
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "multi_budget_check_1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Set a $30 food budget."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "set_budget",
+                "args": {
+                  "category": "food",
+                  "limit": 30
+                }
+              },
+              {
+                "name": "get_spending_summary",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "invocation_id": "multi_budget_check_2",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Log $35 for dinner under Food."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "add_expense",
+                "args": {
+                  "amount": 35,
+                  "category": "food",
+                  "note": "dinner"
+                }
+              },
+              {
+                "name": "get_spending_summary",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "invocation_id": "multi_budget_check_3",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Am I over budget for that category?"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "get_spending_summary",
+                "args": {
+                  "category": "food"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "multi_earlier_item",
+      "session_input": {
+        "app_name": "expense_agent",
+        "user_id": "eval",
+        "state": {
+          "expense_eval": true
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "multi_earlier_item_1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Log $6 for coffee under Food."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "add_expense",
+                "args": {
+                  "amount": 6,
+                  "category": "food",
+                  "note": "coffee"
+                }
+              },
+              {
+                "name": "get_spending_summary",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "invocation_id": "multi_earlier_item_2",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Log $20 for a train ticket under Travel."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "add_expense",
+                "args": {
+                  "amount": 20,
+                  "category": "travel",
+                  "note": "train ticket"
+                }
+              },
+              {
+                "name": "get_spending_summary",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "invocation_id": "multi_earlier_item_3",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Change the coffee note to iced coffee."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": []
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "edge_two_expenses",
+      "session_input": {
+        "app_name": "expense_agent",
+        "user_id": "eval",
+        "state": {
+          "expense_eval": true
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "edge_two_expenses_1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Log $8 for breakfast under Food and $15 for a bus pass under Transport."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "add_expense",
+                "args": {
+                  "amount": 8,
+                  "category": "food",
+                  "note": "breakfast"
+                }
+              },
+              {
+                "name": "add_expense",
+                "args": {
+                  "amount": 15,
+                  "category": "transport",
+                  "note": "bus pass"
+                }
+              },
+              {
+                "name": "get_spending_summary",
+                "args": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "edge_negative",
+      "session_input": {
+        "app_name": "expense_agent",
+        "user_id": "eval",
+        "state": {
+          "expense_eval": true
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "edge_negative_1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Log -$9 for snacks under Food."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "add_expense",
+                "args": {
+                  "amount": -9,
+                  "category": "food",
+                  "note": "snacks"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "edge_vague_category",
+      "session_input": {
+        "app_name": "expense_agent",
+        "user_id": "eval",
+        "state": {
+          "expense_eval": true
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "edge_vague_category_1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Log $14 under my usual category."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": []
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "edge_empty_total",
+      "session_input": {
+        "app_name": "expense_agent",
+        "user_id": "eval",
+        "state": {
+          "expense_eval": true
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "edge_empty_total_1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "What is my total spending so far?"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "get_spending_summary",
+                "args": {}
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

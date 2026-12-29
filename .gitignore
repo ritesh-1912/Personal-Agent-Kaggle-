@@ -1,0 +1,16 @@
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.adk/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+/expenses.json
+/expenses.tmp
+*trace*.jsonl*
+*.log
+!/eval_results/
+!/eval_results/*.evalset_result.json
+!/eval_results/ab_report.md

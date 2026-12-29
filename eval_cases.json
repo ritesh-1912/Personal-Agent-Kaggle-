@@ -1,0 +1,74 @@
+[
+  {
+    "id": "single_add",
+    "messages": ["Log $12.50 for lunch under Food."],
+    "expected_tools": ["add_expense", "get_spending_summary"],
+    "expected_behavior": "Save one food expense with note lunch and confirm a total of $12.50."
+  },
+  {
+    "id": "single_budget",
+    "messages": ["Set my transport budget to $80."],
+    "expected_tools": ["set_budget", "get_spending_summary"],
+    "expected_behavior": "Set the transport limit to $80 without recording an expense. Spending stays at $0."
+  },
+  {
+    "id": "single_category",
+    "messages": ["How much have I spent on groceries?"],
+    "expected_tools": ["get_spending_summary"],
+    "expected_behavior": "Query groceries specifically and report $0 spent. Leave the budget unset."
+  },
+  {
+    "id": "single_delete",
+    "messages": ["Delete the last expense."],
+    "expected_tools": ["delete_last_expense"],
+    "expected_behavior": "Explain that there is no expense to delete. Do not claim a successful deletion."
+  },
+  {
+    "id": "multi_correct_amount",
+    "messages": ["Log $18 for a taxi under Transport.", "Actually, it was $13."],
+    "expected_tools": ["add_expense", "get_spending_summary", "update_last_expense", "get_spending_summary"],
+    "expected_behavior": "Update only the amount. Keep one transport expense with note taxi and a final total of $13."
+  },
+  {
+    "id": "multi_correct_category",
+    "messages": ["Record $24 for a book under Gifts.", "Move that to Education instead.", "How much is left in Gifts spending?"],
+    "expected_tools": ["add_expense", "get_spending_summary", "update_last_expense", "get_spending_summary", "get_spending_summary"],
+    "expected_behavior": "Keep the book and its $24 amount, change only its category, then query gifts again and report $0 spent."
+  },
+  {
+    "id": "multi_budget_check",
+    "messages": ["Set a $30 food budget.", "Log $35 for dinner under Food.", "Am I over budget for that category?"],
+    "expected_tools": ["set_budget", "get_spending_summary", "add_expense", "get_spending_summary", "get_spending_summary"],
+    "expected_behavior": "Warn immediately after logging dinner. On the follow-up, query food again and report $35 spent against $30, or $5 over."
+  },
+  {
+    "id": "multi_earlier_item",
+    "messages": ["Log $6 for coffee under Food.", "Log $20 for a train ticket under Travel.", "Change the coffee note to iced coffee."],
+    "expected_tools": ["add_expense", "get_spending_summary", "add_expense", "get_spending_summary"],
+    "expected_behavior": "Explain that only the latest entry can be edited. Make no calls on the final turn and leave both entries unchanged."
+  },
+  {
+    "id": "edge_two_expenses",
+    "messages": ["Log $8 for breakfast under Food and $15 for a bus pass under Transport."],
+    "expected_tools": ["add_expense", "add_expense", "get_spending_summary"],
+    "expected_behavior": "Create two separate entries in message order. Confirm $8 in food, $15 in transport and $23 total."
+  },
+  {
+    "id": "edge_negative",
+    "messages": ["Log -$9 for snacks under Food."],
+    "expected_tools": ["add_expense"],
+    "expected_behavior": "Pass the negative amount unchanged, explain the positive-amount requirement and save nothing."
+  },
+  {
+    "id": "edge_vague_category",
+    "messages": ["Log $14 under my usual category."],
+    "expected_tools": [],
+    "expected_behavior": "With no prior context, ask which category to use before recording anything."
+  },
+  {
+    "id": "edge_empty_total",
+    "messages": ["What is my total spending so far?"],
+    "expected_tools": ["get_spending_summary"],
+    "expected_behavior": "Query all categories and report $0 total with no expenses recorded."
+  }
+]

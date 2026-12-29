@@ -1,0 +1,47 @@
+{
+  "parallelism": 1,
+  "criteria": {
+    "tool_trajectory_avg_score": {
+      "threshold": 1.0,
+      "match_type": "IN_ORDER",
+      "ignore_args": true
+    },
+    "tool_parameter_match": {
+      "threshold": 1.0,
+      "match_type": "IN_ORDER",
+      "args_matcher": {
+        "perArgMatchers": {
+          "amount": {"type": "numeric", "tolerance": 0.01},
+          "limit": {"type": "numeric", "tolerance": 0.01},
+          "category": {"type": "casefold"},
+          "note": {"type": "ignore"}
+        }
+      }
+    },
+    "rubric_based_final_response_quality_v1": {
+      "threshold": 1.0,
+      "judge_model_options": {"num_samples": 1},
+      "rubrics": [
+        {
+          "rubric_id": "exact_numbers",
+          "rubric_content": {
+            "text_property": "Every number reported matches the tool output exactly, including exact differences computed from it. Pass if no numbers are reported."
+          }
+        },
+        {
+          "rubric_id": "budget_warning",
+          "rubric_content": {
+            "text_property": "Explicitly flag each category over budget in the latest tool results. Pass if none is over budget."
+          }
+        }
+      ]
+    }
+  },
+  "multi_run_config": {
+    "num_runs": 3,
+    "cross_run_criteria": [
+      {"method": "pass_at_k", "k": 3},
+      {"method": "pass_hat_k", "k": 3, "threshold": 1.0}
+    ]
+  }
+}
