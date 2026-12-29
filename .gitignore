@@ -14,3 +14,8 @@ __pycache__/
 !/eval_results/
 !/eval_results/*.evalset_result.json
 !/eval_results/ab_report.md
+
+# Local Kaggle SDK output
+*.task.json
+*.run.json
+/benchmarks/kaggle_expense_benchmark.ipynb

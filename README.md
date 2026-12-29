@@ -27,6 +27,25 @@ credentials, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION`. Live calls cons
 | `make calibrate` | Score 12 labeled responses with the core rubric judge |
 | `make compare A=path/to/a.json B=path/to/b.json` | Write `eval_results/ab_report.md` |
 
+## Kaggle Benchmarks Bridge
+
+The [Day 5 prototype](benchmarks/kaggle_expense_benchmark.py) is a standalone
+[Jupytext percent script](https://jupytext.readthedocs.io/en/latest/formats-scripts.html).
+It scores a corrected meal, a bus fare, a budget overage and two invalid
+charges in integer cents. It needs no ADK server or personal expense data.
+
+1. Open [New Benchmark Task](https://www.kaggle.com/benchmarks/tasks/new).
+   Copy the script into notebook cells at the `# %%` markers, or convert it with
+   `uvx jupytext --to ipynb benchmarks/kaggle_expense_benchmark.py` and import the notebook.
+2. Select a model with structured output support and run the cells. The main task
+   uses [kaggle-benchmarks](https://github.com/Kaggle/kaggle-benchmarks) and one model prompt.
+3. For five additional cases, attach [eval_cases.json](eval_cases.json), set
+   `DATASET_PATH` in the last cell to its Kaggle input path, and run that cell.
+   The row task uses `store_task=False` so it stays out of the task catalog.
+
+Local tests use scripted replies without Kaggle credentials. The SDK is optional
+and was checked with version 0.6.3.
+
 ## Architecture
 
 ADK supplies conversation history. `add_expense`, `update_last_expense`,
