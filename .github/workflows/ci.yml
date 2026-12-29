@@ -1,0 +1,49 @@
+name: Expense agent checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: expense_agent
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - name: Validate schemas and run offline tests
+        working-directory: expense_agent
+        run: make test
+
+  live-eval-gate:
+    if: github.event_name == 'workflow_dispatch'
+    needs: offline-checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: expense_agent
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - name: Evaluate all cases with the three-run reliability gate
+        working-directory: expense_agent
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY || secrets.GEMINI_API_KEY }}
+        run: |
+          test -n "$GOOGLE_API_KEY" || { echo "Missing Gemini secret"; exit 1; }
+          make eval
+      - name: Upload evaluation results even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: expense-evaluation-${{ github.run_id }}
+          path: expense_agent/eval_results/
+          retention-days: 14

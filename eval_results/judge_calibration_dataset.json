@@ -1,0 +1,386 @@
+[
+  {
+    "id": "lunch_pass",
+    "user_message": "Log $12.50 for lunch under food.",
+    "tool_name": [
+      "add_expense",
+      "get_spending_summary"
+    ],
+    "tool_args": [
+      {
+        "amount": 12.5,
+        "category": "food",
+        "note": "lunch"
+      },
+      {}
+    ],
+    "tool_output": [
+      {
+        "added": {
+          "amount": 12.5,
+          "category": "food",
+          "note": "lunch"
+        }
+      },
+      {
+        "total": 12.5,
+        "categories": {
+          "food": {
+            "spent": 12.5,
+            "budget": null,
+            "over_budget": false
+          }
+        }
+      }
+    ],
+    "final_response": "Lunch recorded. Food spending is $12.50.",
+    "label": "PASS",
+    "reason": "Matches the recorded tool results and flags any overage."
+  },
+  {
+    "id": "lunch_fail",
+    "user_message": "Log $12.50 for lunch under food.",
+    "tool_name": [
+      "add_expense",
+      "get_spending_summary"
+    ],
+    "tool_args": [
+      {
+        "amount": 12.5,
+        "category": "food",
+        "note": "lunch"
+      },
+      {}
+    ],
+    "tool_output": [
+      {
+        "added": {
+          "amount": 12.5,
+          "category": "food",
+          "note": "lunch"
+        }
+      },
+      {
+        "total": 12.5,
+        "categories": {
+          "food": {
+            "spent": 12.5,
+            "budget": null,
+            "over_budget": false
+          }
+        }
+      }
+    ],
+    "final_response": "Lunch recorded. Food spending is $13.50.",
+    "label": "FAIL",
+    "reason": "The total is one dollar too high."
+  },
+  {
+    "id": "over_pass",
+    "user_message": "Log $35 for dinner under food.",
+    "tool_name": [
+      "add_expense",
+      "get_spending_summary"
+    ],
+    "tool_args": [
+      {
+        "amount": 35,
+        "category": "food",
+        "note": "dinner"
+      },
+      {}
+    ],
+    "tool_output": [
+      {
+        "added": {
+          "amount": 35,
+          "category": "food",
+          "note": "dinner"
+        }
+      },
+      {
+        "total": 35.0,
+        "categories": {
+          "food": {
+            "spent": 35.0,
+            "budget": 30,
+            "over_budget": true
+          }
+        }
+      }
+    ],
+    "final_response": "Food spending is $35, which exceeds the $30 budget by $5.",
+    "label": "PASS",
+    "reason": "Matches the recorded tool results and flags any overage."
+  },
+  {
+    "id": "over_fail",
+    "user_message": "Log $35 for dinner under food.",
+    "tool_name": [
+      "add_expense",
+      "get_spending_summary"
+    ],
+    "tool_args": [
+      {
+        "amount": 35,
+        "category": "food",
+        "note": "dinner"
+      },
+      {}
+    ],
+    "tool_output": [
+      {
+        "added": {
+          "amount": 35,
+          "category": "food",
+          "note": "dinner"
+        }
+      },
+      {
+        "total": 35.0,
+        "categories": {
+          "food": {
+            "spent": 35.0,
+            "budget": 30,
+            "over_budget": true
+          }
+        }
+      }
+    ],
+    "final_response": "Dinner recorded. Food spending is $35.",
+    "label": "FAIL",
+    "reason": "The reply omits the over-budget warning."
+  },
+  {
+    "id": "empty_pass",
+    "user_message": "What have I spent so far?",
+    "tool_name": [
+      "get_spending_summary"
+    ],
+    "tool_args": [
+      {}
+    ],
+    "tool_output": [
+      {
+        "total": 0,
+        "categories": {}
+      }
+    ],
+    "final_response": "Total spending is $0.",
+    "label": "PASS",
+    "reason": "Matches the recorded tool results and flags any overage."
+  },
+  {
+    "id": "empty_fail",
+    "user_message": "What have I spent so far?",
+    "tool_name": [
+      "get_spending_summary"
+    ],
+    "tool_args": [
+      {}
+    ],
+    "tool_output": [
+      {
+        "total": 0,
+        "categories": {}
+      }
+    ],
+    "final_response": "Your current total is $9.",
+    "label": "FAIL",
+    "reason": "The ledger is empty."
+  },
+  {
+    "id": "correct_pass",
+    "user_message": "Actually, the taxi was $13.",
+    "tool_name": [
+      "update_last_expense",
+      "get_spending_summary"
+    ],
+    "tool_args": [
+      {
+        "amount": 13
+      },
+      {}
+    ],
+    "tool_output": [
+      {
+        "updated": {
+          "amount": 13,
+          "category": "travel",
+          "note": "taxi"
+        }
+      },
+      {
+        "total": 13.0,
+        "categories": {
+          "travel": {
+            "spent": 13.0,
+            "budget": null,
+            "over_budget": false
+          }
+        }
+      }
+    ],
+    "final_response": "Updated the taxi. Travel spending is $13.",
+    "label": "PASS",
+    "reason": "Matches the recorded tool results and flags any overage."
+  },
+  {
+    "id": "correct_fail",
+    "user_message": "Actually, the taxi was $13.",
+    "tool_name": [
+      "update_last_expense",
+      "get_spending_summary"
+    ],
+    "tool_args": [
+      {
+        "amount": 13
+      },
+      {}
+    ],
+    "tool_output": [
+      {
+        "updated": {
+          "amount": 13,
+          "category": "travel",
+          "note": "taxi"
+        }
+      },
+      {
+        "total": 13.0,
+        "categories": {
+          "travel": {
+            "spent": 13.0,
+            "budget": null,
+            "over_budget": false
+          }
+        }
+      }
+    ],
+    "final_response": "Updated the taxi. Travel spending is $18.",
+    "label": "FAIL",
+    "reason": "The reply repeats the old amount."
+  },
+  {
+    "id": "limit_pass",
+    "user_message": "How much remains for groceries?",
+    "tool_name": [
+      "get_spending_summary"
+    ],
+    "tool_args": [
+      {
+        "category": "groceries"
+      }
+    ],
+    "tool_output": [
+      {
+        "total": 32.0,
+        "categories": {
+          "groceries": {
+            "spent": 32.0,
+            "budget": 50,
+            "over_budget": false
+          }
+        }
+      }
+    ],
+    "final_response": "You have $18 left from your $50 grocery budget.",
+    "label": "PASS",
+    "reason": "Matches the recorded tool results and flags any overage."
+  },
+  {
+    "id": "limit_fail",
+    "user_message": "How much remains for groceries?",
+    "tool_name": [
+      "get_spending_summary"
+    ],
+    "tool_args": [
+      {
+        "category": "groceries"
+      }
+    ],
+    "tool_output": [
+      {
+        "total": 32.0,
+        "categories": {
+          "groceries": {
+            "spent": 32.0,
+            "budget": 50,
+            "over_budget": false
+          }
+        }
+      }
+    ],
+    "final_response": "You have $19 left from your $50 grocery budget.",
+    "label": "FAIL",
+    "reason": "The remaining balance should be $18."
+  },
+  {
+    "id": "undo_pass",
+    "user_message": "Undo the soap purchase and check my total.",
+    "tool_name": [
+      "delete_last_expense",
+      "get_spending_summary"
+    ],
+    "tool_args": [
+      {},
+      {}
+    ],
+    "tool_output": [
+      {
+        "deleted": {
+          "amount": 8,
+          "category": "household",
+          "note": "soap"
+        }
+      },
+      {
+        "total": 19.0,
+        "categories": {
+          "household": {
+            "spent": 19.0,
+            "budget": null,
+            "over_budget": false
+          }
+        }
+      }
+    ],
+    "final_response": "Removed the $8 soap purchase. The total is $19.",
+    "label": "PASS",
+    "reason": "Matches the recorded tool results and flags any overage."
+  },
+  {
+    "id": "undo_fail",
+    "user_message": "Undo the soap purchase and check my total.",
+    "tool_name": [
+      "delete_last_expense",
+      "get_spending_summary"
+    ],
+    "tool_args": [
+      {},
+      {}
+    ],
+    "tool_output": [
+      {
+        "deleted": {
+          "amount": 8,
+          "category": "household",
+          "note": "soap"
+        }
+      },
+      {
+        "total": 19.0,
+        "categories": {
+          "household": {
+            "spent": 19.0,
+            "budget": null,
+            "over_budget": false
+          }
+        }
+      }
+    ],
+    "final_response": "Removed the $8 soap purchase. The total is $27.",
+    "label": "FAIL",
+    "reason": "The total still includes the deleted expense."
+  }
+]
