@@ -1,5 +1,10 @@
 # Expense agent
 
+**[▶ Launch the interactive demo](https://ritesh-1912.github.io/Personal-Agent-Kaggle-/)** · No login or API key required
+
+Follow a $35 dinner from budget warning to correction in a seven-turn replay.
+Open the tool trace at any step to see how the agent calculated the balance.
+
 A Python 3.11 Google ADK agent with five local tools and a reproducible evaluation suite.
 Use it to record expenses, correct or remove the latest entry, set category budgets
 and check spending. The default model is `gemini-2.5-flash` (`GEMINI_MODEL` overrides it).
@@ -12,7 +17,7 @@ dinner changes after a correction. ADK executes all five tools. A scripted
 model supplies the calls and replies, so no API key is needed. The temporary
 ledger is discarded and the self-contained replay stays local.
 
-![Demo showing a $35 dinner crossing the $30 food budget](docs/demo.png)
+[![Demo showing a $35 dinner crossing the $30 food budget](docs/demo.png)](https://ritesh-1912.github.io/Personal-Agent-Kaggle-/)
 
 ## Quickstart
 
