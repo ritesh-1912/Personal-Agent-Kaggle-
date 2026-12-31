@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expense agent · Interactive replay</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f5ef;color:#143c32;margin:0;font:16px/1.5 system-ui,sans-serif}
+main{width:min(940px,92%);margin:5vh auto}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid #c7d4c9;padding-bottom:18px}b{letter-spacing:-.03em;font-size:20px}
+small,footer{font-size:13px;color:#47665c}h1{font:normal clamp(32px,5vw,54px) Georgia;margin:32px 0 10px;letter-spacing:-.04em}
+nav{margin:26px 0 18px;flex-wrap:wrap;gap:5px}button,summary{cursor:pointer}
+button{font:600 14px system-ui;padding:12px 18px;border:1px solid #c1cdc6;border-radius:9px;background:transparent;color:inherit}
+nav button{flex:auto;padding:10px 6px;border:0;border-bottom:3px solid #ccdad1;border-radius:0}
+button:hover{background:#e1ebe3}nav [aria-current=true]{border-color:#08785f;color:#00634b;background:#e0eee6}
+section{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}article,aside{padding:28px;border-radius:18px;min-height:270px}
+article{background:white;border:1px solid #e1e7de}aside{background:#103e33;color:#fff}
+label{display:block;font-weight:650;letter-spacing:.13em;font-size:11px;text-transform:uppercase}
+article p{font-size:19px;margin:8px 0 24px}article p:last-child{color:#116249;margin-bottom:0}
+strong{font-size:44px;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+#track{height:9px;background:#47695f;border-radius:5px;margin:10px 0}#fill{height:100%;border-radius:5px}
+#balance{font-weight:600;font-size:14px}#items{margin-top:18px;font-size:14px;border-top:1px dashed #809f92;padding-top:14px}
+footer{margin:20px 0}#next{background:#103e33;color:white;border-color:#103e33}button:disabled{opacity:.45;cursor:default}
+details{border-top:1px solid #c7d4c9;padding:16px 0;font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px;border-radius:12px}
+@media(max-width:680px){section{grid-template-columns:1fr}article,aside{padding:18px;min-height:0}main{margin:20px auto}nav{margin:12px 0}nav button{font-size:12px}h1{margin-top:16px}footer{flex-wrap:wrap}}
+</style>
+<main>
+<header><b>Expense agent</b><small>Google ADK &nbsp; / &nbsp; Offline replay</small></header>
+<h1>What happened to my $30?</h1>
+<small>Step through a scripted conversation with real tool results. All purchases use a temporary ledger.</small>
+<nav aria-label="Jump to a turn"></nav>
+<section aria-live="polite">
+<article><label>You</label><p id="question"></p><label>Expense agent</label><p id="reply"></p></article>
+<aside><label>Food spending</label><div class="row"><strong id="amount"></strong><span id="limit"></span></div>
+<div id="track"><div id="fill"></div></div><div id="balance"></div><div id="items"></div></aside>
+</section>
+<footer><button id="prev">← Back</button><span id="count"></span><button id="next"></button></footer>
+<details><summary id="tools"></summary><pre id="trace"></pre></details>
+</main>
+<script>
+const steps = [{"title": "Budget", "trace": {"timestamp": "2026-12-29T13:03:52.038932+00:00", "user_message": "Set a $30 food budget.", "tool_name": ["set_budget", "get_spending_summary"], "tool_args": [{"category": "food", "limit": 30}, {}], "tool_output": [{"category": "food", "budget": 30}, {"total": 0.0, "categories": {"food": {"spent": 0.0, "budget": 30, "over_budget": false}}}], "final_response": "Food budget set. Total $0.00 \u00b7 $30.00 left."}, "items": []}, {"title": "Purchase", "trace": {"timestamp": "2026-12-29T13:03:52.043607+00:00", "user_message": "Log $35 for dinner under food.", "tool_name": ["add_expense", "get_spending_summary"], "tool_args": [{"category": "food", "amount": 35, "note": "Dinner"}, {}], "tool_output": [{"added": {"amount": 35, "category": "food", "note": "Dinner"}}, {"total": 35.0, "categories": {"food": {"spent": 35.0, "budget": 30, "over_budget": true}}}], "final_response": "Dinner recorded. Total $35.00 \u00b7 $5.00 over budget."}, "items": [{"amount": 35, "category": "food", "note": "Dinner"}]}, {"title": "Correction", "trace": {"timestamp": "2026-12-29T13:03:52.048077+00:00", "user_message": "Actually, dinner was $24.", "tool_name": ["update_last_expense", "get_spending_summary"], "tool_args": [{"amount": 24}, {}], "tool_output": [{"updated": {"amount": 24, "category": "food", "note": "Dinner"}}, {"total": 24.0, "categories": {"food": {"spent": 24.0, "budget": 30, "over_budget": false}}}], "final_response": "Corrected dinner in place. Total $24.00 \u00b7 $6.00 left."}, "items": [{"amount": 24, "category": "food", "note": "Dinner"}]}, {"title": "Second item", "trace": {"timestamp": "2026-12-29T13:03:52.052466+00:00", "user_message": "Add a $4 coffee under food.", "tool_name": ["add_expense", "get_spending_summary"], "tool_args": [{"category": "food", "amount": 4, "note": "Coffee"}, {}], "tool_output": [{"added": {"amount": 4, "category": "food", "note": "Coffee"}}, {"total": 28.0, "categories": {"food": {"spent": 28.0, "budget": 30, "over_budget": false}}}], "final_response": "Coffee recorded. Total $28.00 \u00b7 $2.00 left."}, "items": [{"amount": 24, "category": "food", "note": "Dinner"}, {"amount": 4, "category": "food", "note": "Coffee"}]}, {"title": "Invalid entry", "trace": {"timestamp": "2026-12-29T13:03:52.056649+00:00", "user_message": "Add \u2212$9 for snacks under food.", "tool_name": ["add_expense", "get_spending_summary"], "tool_args": [{"category": "food", "amount": -9, "note": "Snacks"}, {}], "tool_output": [{"error": "Amount must be finite and greater than zero after rounding to cents."}, {"total": 28.0, "categories": {"food": {"spent": 28.0, "budget": 30, "over_budget": false}}}], "final_response": "Nothing saved. Amount must be finite and greater than zero after rounding to cents. Total $28.00 \u00b7 $2.00 left."}, "items": [{"amount": 24, "category": "food", "note": "Dinner"}, {"amount": 4, "category": "food", "note": "Coffee"}]}, {"title": "Undo", "trace": {"timestamp": "2026-12-29T13:03:52.061113+00:00", "user_message": "Undo the last saved expense.", "tool_name": ["delete_last_expense", "get_spending_summary"], "tool_args": [{}, {}], "tool_output": [{"deleted": {"amount": 4, "category": "food", "note": "Coffee"}}, {"total": 24.0, "categories": {"food": {"spent": 24.0, "budget": 30, "over_budget": false}}}], "final_response": "Removed coffee. Total $24.00 \u00b7 $6.00 left."}, "items": [{"amount": 24, "category": "food", "note": "Dinner"}]}, {"title": "Summary", "trace": {"timestamp": "2026-12-29T13:03:52.064446+00:00", "user_message": "What did I spend in total?", "tool_name": ["get_spending_summary"], "tool_args": [{}], "tool_output": [{"total": 24.0, "categories": {"food": {"spent": 24.0, "budget": 30, "over_budget": false}}}], "final_response": "Here\u2019s your current spending. Total $24.00 \u00b7 $6.00 left."}, "items": [{"amount": 24, "category": "food", "note": "Dinner"}]}];
+const el = id => document.getElementById(id);
+const money = n => "$" + n.toFixed(2);
+let current = 0;
+const tabs = steps.map((s,i) => {
+  const b = document.createElement("button");
+  b.textContent = s.title;
+  b.onclick = () => show(i);
+  document.querySelector("nav").append(b);
+  return b;
+});
+function show(i) {
+  current = i;
+  const {trace, items} = steps[i];
+  const {spent, budget, over_budget} = trace.tool_output.at(-1).categories.food;
+  tabs.forEach((b,k) => b.setAttribute("aria-current",k===i));
+  el("question").textContent = trace.user_message;
+  el("reply").textContent = trace.final_response;
+  el("amount").textContent = money(spent);
+  el("limit").textContent = "of " + money(budget);
+  el("fill").style.width = Math.min(100,100*spent/budget) + "%";
+  el("fill").style.background = el("balance").style.color = over_budget ? "#ffab8c" : "#b3efb4";
+  el("balance").textContent = money(Math.abs(budget-spent)) + (over_budget ? " over budget" : " remaining");
+  el("items").replaceChildren();
+  if (!items.length) el("items").textContent = "No purchases yet";
+  for (const entry of items) {
+    const row = document.createElement("div");
+    row.className = "row";
+    row.textContent = entry.note;
+    const value = document.createElement("span");
+    value.textContent = money(entry.amount);
+    row.append(value);
+    el("items").append(row);
+  }
+  el("tools").textContent = "Tool trace · " + trace.tool_name.join(" → ");
+  el("trace").textContent = JSON.stringify(trace,null,2);
+  el("count").textContent = "Turn " + (i+1) + " of " + steps.length;
+  el("prev").disabled = !i;
+  el("next").textContent = i===steps.length-1 ? "Replay ↻" : "Next turn →";
+}
+el("prev").onclick = () => show(current-1);
+el("next").onclick = () => show((current+1)%steps.length);
+show(0);
+</script>
+</html>
